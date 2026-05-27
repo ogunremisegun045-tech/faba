@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FabricsPro — Premium Aso Ebi Fabrics</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root {
+    --primary: #6C47FF;
+    --primary-light: #EEE9FF;
+    --primary-dark: #4f2fe0;
+    --accent: #FF6B35;
+    --text: #101828;
+    --text-2: #344054;
+    --text-3: #667085;
+    --border: #E4E7EC;
+    --bg: #F8F7FF;
+    --white: #FFFFFF;
+    --success: #12B76A;
+    --radius: 14px;
+    --shadow: 0 2px 8px rgba(16,24,40,0.08);
+    --shadow-md: 0 8px 24px rgba(16,24,40,0.12);
+    --shadow-lg: 0 20px 60px rgba(16,24,40,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAVBAR */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 38px; height: 38px;
+    background: var(--primary);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .nav-logo-text {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  .nav-logo-text span { color: var(--primary); }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-search svg {
+    position: absolute;
+    left: 10px;
+    width: 16px; height: 16px;
+    color: var(--text-3);
+  }
+
+  .nav-search input {
+    padding: 8px 12px 8px 34px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    background: var(--bg);
+    outline: none;
+    width: 220px;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+
+  .nav-search input:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(108,71,255,0.1);
+    width: 260px;
+  }
+
+  .whatsapp-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: #25D366;
+    color: white;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.15s;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .whatsapp-btn:hover { background: #20bc5a; transform: translateY(-1px); }
+  .whatsapp-btn svg { width: 16px; height: 16px; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    padding: 80px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236C47FF' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(108,71,255,0.2);
+    border: 1px solid rgba(108,71,255,0.4);
+    color: #a78bfa;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 800;
+    color: white;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .hero-title span {
+    background: linear-gradient(90deg, #a78bfa, #6C47FF, #FF6B35);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.7);
+    max-width: 500px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+    position: relative;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .btn-hero {
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-hero-primary {
+    background: var(--primary);
+    color: white;
+  }
+
+  .btn-hero-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(108,71,255,0.4); }
+
+  .btn-hero-outline {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .btn-hero-outline:hover { background: rgba(255,255,255,0.2); }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--primary);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+  }
+
+  .stat-num {
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .stat-lbl {
+    font-size: 13px;
+    opacity: 0.8;
+  }
+
+  /* SECTION */
+  .section { padding: 60px 24px; max-width: 1200px; margin: 0 auto; }
+
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--text-3);
+    margin-top: 6px;
+  }
+
+  /* CATEGORIES */
+  .categories-scroll {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+    margin-bottom: 32px;
+  }
+
+  .categories-scroll::-webkit-scrollbar { display: none; }
+
+  .cat-chip {
+    flex-shrink: 0;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: white;
+    color: var(--text-3);
+    transition: all 0.15s;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .cat-chip:hover { border-color: var(--primary); color: var(--primary); }
+  .cat-chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+  /* PRODUCTS GRID */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .product-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary);
+  }
+
+  .product-img-wrap {
+    position: relative;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  .product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .product-card:hover .product-img { transform: scale(1.05); }
+
+  .product-img-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    background: linear-gradient(135deg, var(--primary-light), #f0ebff);
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--primary);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .product-badge.out {
+    background: #F04438;
+  }
+
+  .product-badge.featured {
+    background: var(--accent);
+  }
+
+  .product-body { padding: 16px; }
+
+  .product-cat {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+  }
+
+  .product-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .product-colors {
+    font-size: 12px;
+    color: var(--text-3);
+    margin-bottom: 12px;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .product-price {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .product-price-per {
+    font-size: 11px;
+    color: var(--text-3);
+    font-weight: 400;
+  }
+
+  .order-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #25D366;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+
+  .order-btn:hover { background: #20bc5a; transform: translateY(-1px); }
+  .order-btn svg { width: 14px; height: 14px; }
+
+  /* PRODUCT MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .product-modal {
+    background: white;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    animation: modalIn 0.3s ease;
+  }
+
+  @keyframes modalIn {
+    from { transform: scale(0.95) translateY(20px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .modal-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .modal-img-placeholder {
+    width: 100%;
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    background: linear-gradient(135deg, var(--primary-light), #f0ebff);
+    border-radius: 20px 20px 0 0;
+  }
+
+  .modal-body { padding: 24px; }
+
+  .modal-cat {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 8px;
+  }
+
+  .modal-name {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.3px;
+    margin-bottom: 8px;
+  }
+
+  .modal-price {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+
+  .modal-price-per { font-size: 13px; color: var(--text-3); margin-bottom: 16px; }
+
+  .modal-desc {
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .modal-details {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .modal-detail-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+
+  .modal-detail-label { color: var(--text-3); font-weight: 500; }
+  .modal-detail-value { font-weight: 600; color: var(--text); }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 36px; height: 36px;
+    background: rgba(0,0,0,0.5);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    transition: background 0.15s;
+  }
+
+  .modal-close:hover { background: rgba(0,0,0,0.7); }
+
+  .modal-wrap { position: relative; }
+
+  .btn-full {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+
+  .btn-whatsapp { background: #25D366; color: white; }
+  .btn-whatsapp:hover { background: #20bc5a; }
+  .btn-share { background: var(--bg); color: var(--text-2); border: 1px solid var(--border); }
+  .btn-share:hover { background: var(--primary-light); color: var(--primary); }
+
+  /* EMPTY */
+  .empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    grid-column: 1 / -1;
+  }
+
+  .empty-emoji { font-size: 56px; margin-bottom: 16px; }
+  .empty-title { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .empty-sub { font-size: 15px; color: var(--text-3); }
+
+  /* LOADING */
+  .loading-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .skeleton {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .skeleton-img {
+    aspect-ratio: 4/3;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  .skeleton-body { padding: 16px; }
+  .skeleton-line {
+    height: 12px;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+
+  .skeleton-line.short { width: 60%; }
+  .skeleton-line.shorter { width: 40%; }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--text);
+    color: white;
+    padding: 40px 24px;
+    text-align: center;
+    margin-top: 60px;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .footer-logo-icon {
+    width: 36px; height: 36px;
+    background: var(--primary);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 16px;
+  }
+
+  .footer-logo-text { font-size: 17px; font-weight: 800; }
+
+  .footer-sub { font-size: 14px; color: rgba(255,255,255,0.5); margin-bottom: 20px; }
+
+  .footer-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #25D366;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+
+  .footer-whatsapp:hover { background: #20bc5a; }
+
+  .footer-copy {
+    margin-top: 28px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* FEATURED SECTION */
+  .featured-strip {
+    background: linear-gradient(135deg, var(--primary-light), #f8f5ff);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 40px;
+    border: 1px solid rgba(108,71,255,0.15);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-search input { width: 150px; }
+    .nav-search input:focus { width: 180px; }
+    .hero { padding: 60px 20px; }
+    .stats-bar { gap: 20px; }
+    .section { padding: 40px 16px; }
+    .products-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+    .product-price { font-size: 15px; }
+    .product-name { font-size: 13px; }
+  }
+
+  @media (max-width: 480px) {
+    .nav-search { display: none; }
+    .products-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-actions { flex-direction: column; }
+  }
+
+  /* TOAST */
+  .toast-wrap {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+  }
+
+  .toast {
+    background: var(--text);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+    animation: toastIn 0.3s ease;
+    white-space: nowrap;
+  }
+
+  @keyframes toastIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">F</div>
+    <span class="nav-logo-text">Fabrics<span>Pro</span></span>
+  </a>
+  <div class="nav-right">
+    <div class="nav-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="navSearch" placeholder="Search fabrics..." oninput="searchProducts(this.value)">
+    </div>
+    <a href="https://wa.me/2348000000000" class="whatsapp-btn" id="navWhatsapp" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Order on WhatsApp
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✨ Premium Aso Ebi Fabrics</div>
+  <h1 class="hero-title">
+    Dress to <span>Impress</span><br>Every Occasion
+  </h1>
+  <p class="hero-sub">
+    Discover our exclusive collection of high-quality Aso Ebi fabrics — Lace, George, Ankara, Chiffon and more for every celebration.
+  </p>
+  <div class="hero-actions">
+    <button class="btn-hero btn-hero-primary" onclick="scrollToProducts()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/></svg>
+      Shop Now
+    </button>
+    <a href="https://wa.me/2348000000000" class="btn-hero btn-hero-outline" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat with Us
+    </a>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num" id="heroStatProducts">0</span>
+    <span class="stat-lbl">Products</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" id="heroStatCats">0</span>
+    <span class="stat-lbl">Categories</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">100%</span>
+    <span class="stat-lbl">Quality Guaranteed</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">Fast</span>
+    <span class="stat-lbl">WhatsApp Delivery</span>
+  </div>
+</div>
+
+<!-- PRODUCTS SECTION -->
+<div class="section" id="productsSection">
+  <div class="section-header">
+    <span class="section-tag">Our Collection</span>
+    <h2 class="section-title">Browse All Fabrics</h2>
+    <p class="section-sub">Filter by category to find exactly what you need</p>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="categories-scroll" id="categoriesScroll">
+    <button class="cat-chip active" onclick="filterByCategory('', this)">All</button>
+    <button class="cat-chip" onclick="filterByCategory('Lace', this)">Lace</button>
+    <button class="cat-chip" onclick="filterByCategory('George', this)">George</button>
+    <button class="cat-chip" onclick="filterByCategory('Ankara', this)">Ankara</button>
+    <button class="cat-chip" onclick="filterByCategory('Chiffon', this)">Chiffon</button>
+    <button class="cat-chip" onclick="filterByCategory('Aso-oke', this)">Aso-oke</button>
+    <button class="cat-chip" onclick="filterByCategory('Velvet', this)">Velvet</button>
+    <button class="cat-chip" onclick="filterByCategory('Organza', this)">Organza</button>
+    <button class="cat-chip" onclick="filterByCategory('Sequin', this)">Sequin</button>
+    <button class="cat-chip" onclick="filterByCategory('Net/Illusion', this)">Net/Illusion</button>
+    <button class="cat-chip" onclick="filterByCategory('Brocade', this)">Brocade</button>
+    <button class="cat-chip" onclick="filterByCategory('Jacquard', this)">Jacquard</button>
+    <button class="cat-chip" onclick="filterByCategory('Guinea', this)">Guinea</button>
+    <button class="cat-chip" onclick="filterByCategory('Adire', this)">Adire</button>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div id="productsContainer">
+    <div class="loading-grid" id="loadingGrid">
+      ${[1,2,3,4,5,6,7,8].map(() => `
+        <div class="skeleton">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-line short"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line shorter"></div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="products-grid" id="productsGrid" style="display:none"></div>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal" onclick="closeModal(event)">
+  <div class="modal-wrap">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div class="product-modal" id="modalContent"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">
+    <div class="footer-logo-icon">F</div>
+    <span class="footer-logo-text">FabricsPro</span>
+  </div>
+  <p class="footer-sub">Premium Aso Ebi Fabrics for every celebration</p>
+  <a href="https://wa.me/2348000000000" class="footer-whatsapp" id="footerWhatsapp" target="_blank">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Contact Us on WhatsApp
+  </a>
+  <div class="footer-copy">© 2026 FabricsPro. All rights reserved.</div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast-wrap" id="toastWrap" style="display:none">
+  <div class="toast" id="toastMsg"></div>
+</div>
+
+<script>
+  const SUPABASE_URL = 'https://hvlpwhqggmegkzxataml.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2bHB3aHFnZ21lZ2t6eGF0YW1sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk2OTg3MTgsImV4cCI6MjA5NTI3NDcxOH0.xjNYkv9Ie6v2XM0kNlFj4I6a4qHX9-mrY_6HuszQXww';
+  const DEFAULT_WHATSAPP = '2348000000000'; // Change this!
+
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  let allProducts = [];
+  let filtered = [];
+  let currentCategory = '';
+  let currentSearch = '';
+
+  async function loadProducts() {
+    try {
+      const { data, error } = await supabase
+        .from('products')
+        .select('*')
+        .order('featured', { ascending: false })
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+      allProducts = data || [];
+      filtered = [...allProducts];
+
+      document.getElementById('heroStatProducts').textContent = allProducts.length;
+      const cats = [...new Set(allProducts.map(p => p.category).filter(Boolean))];
+      document.getElementById('heroStatCats').textContent = cats.length;
+
+      renderProducts();
+    } catch (err) {
+      console.error(err);
+      document.getElementById('loadingGrid').style.display = 'none';
+      document.getElementById('productsGrid').style.display = 'grid';
+      document.getElementById('productsGrid').innerHTML = `
+        <div class="empty-state">
+          <div class="empty-emoji">🧵</div>
+          <div class="empty-title">Could not load products</div>
+          <div class="empty-sub">Please check your connection and try again</div>
+        </div>`;
+    }
+  }
+
+  function renderProducts() {
+    document.getElementById('loadingGrid').style.display = 'none';
+    const grid = document.getElementById('productsGrid');
+    grid.style.display = 'grid';
+
+    if (!filtered.length) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-emoji">🔍</div>
+          <div class="empty-title">No products found</div>
+          <div class="empty-sub">Try a different category or search term</div>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(p => {
+      const wa = p.whatsapp ? p.whatsapp.replace(/\D/g,'') : DEFAULT_WHATSAPP;
+      const waNum = wa.startsWith('0') ? '234' + wa.slice(1) : wa;
+      const waMsg = encodeURIComponent(`Hi! I'm interested in *${p.name}* (${p.category}) — ₦${Number(p.price).toLocaleString()} ${p.price_per||''}. Is it available?`);
+      const waLink = `https://wa.me/${waNum}?text=${waMsg}`;
+
+      return `
+        <div class="product-card" onclick="openProduct('${p.id}')">
+          <div class="product-img-wrap">
+            ${p.image_url
+              ? `<img src="${p.image_url}" class="product-img" alt="${p.name}" loading="lazy">`
+              : `<div class="product-img-placeholder">🧵</div>`}
+            ${p.featured ? `<span class="product-badge featured">⭐ Featured</span>` : ''}
+            ${!p.in_stock ? `<span class="product-badge out">Sold Out</span>` : ''}
+          </div>
+          <div class="product-body">
+            <div class="product-cat">${p.category || ''}</div>
+            <div class="product-name">${p.name}</div>
+            ${p.colors ? `<div class="product-colors">🎨 ${p.colors}</div>` : ''}
+            <div class="product-footer">
+              <div>
+                <div class="product-price">₦${Number(p.price).toLocaleString()}</div>
+                <div style="font-size:11px;color:var(--text-3)">${p.price_per||''}</div>
+              </div>
+              ${p.in_stock
+                ? `<a href="${waLink}" class="order-btn" onclick="event.stopPropagation()" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Order
+                   </a>`
+                : `<span style="font-size:12px;color:var(--danger);font-weight:600">Sold Out</span>`}
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function filterByCategory(cat, el) {
+    currentCategory = cat;
+    document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    applyFilters();
+  }
+
+  function searchProducts(q) {
+    currentSearch = q.toLowerCase();
+    applyFilters();
+  }
+
+  function applyFilters() {
+    filtered = allProducts.filter(p => {
+      const matchCat = !currentCategory || p.category === currentCategory;
+      const matchSearch = !currentSearch ||
+        p.name.toLowerCase().includes(currentSearch) ||
+        (p.category||'').toLowerCase().includes(currentSearch) ||
+        (p.colors||'').toLowerCase().includes(currentSearch);
+      return matchCat && matchSearch;
+    });
+    renderProducts();
+  }
+
+  function openProduct(id) {
+    const p = allProducts.find(x => x.id == id);
+    if (!p) return;
+
+    const wa = p.whatsapp ? p.whatsapp.replace(/\D/g,'') : DEFAULT_WHATSAPP;
+    const waNum = wa.startsWith('0') ? '234' + wa.slice(1) : wa;
+    const waMsg = encodeURIComponent(`Hi! I'm interested in *${p.name}* (${p.category}) — ₦${Number(p.price).toLocaleString()} ${p.price_per||''}. Is it available?`);
+    const waLink = `https://wa.me/${waNum}?text=${waMsg}`;
+
+    document.getElementById('modalContent').innerHTML = `
+      ${p.image_url
+        ? `<img src="${p.image_url}" class="modal-img" alt="${p.name}">`
+        : `<div class="modal-img-placeholder">🧵</div>`}
+      <div class="modal-body">
+        <div class="modal-cat">${p.category || ''}</div>
+        <div class="modal-name">${p.name}</div>
+        <div class="modal-price">₦${Number(p.price).toLocaleString()}</div>
+        <div class="modal-price-per">${p.price_per || ''}</div>
+        ${p.description ? `<div class="modal-desc">${p.description}</div>` : ''}
+        <div class="modal-details">
+          ${p.colors ? `<div class="modal-detail-row"><span class="modal-detail-label">Colors</span><span class="modal-detail-value">🎨 ${p.colors}</span></div>` : ''}
+          <div class="modal-detail-row">
+            <span class="modal-detail-label">Availability</span>
+            <span class="modal-detail-value" style="color:${p.in_stock?'var(--success)':'var(--danger)'}">
+              ${p.in_stock ? '✅ In Stock' : '❌ Sold Out'}
+            </span>
+          </div>
+          ${p.featured ? `<div class="modal-detail-row"><span class="modal-detail-label">Status</span><span class="modal-detail-value">⭐ Featured Product</span></div>` : ''}
+        </div>
+        <div class="modal-actions">
+          ${p.in_stock
+            ? `<a href="${waLink}" class="btn-full btn-whatsapp" target="_blank">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Order on WhatsApp
+               </a>`
+            : `<button class="btn-full" style="background:var(--bg);color:var(--text-3);border:1px solid var(--border);cursor:not-allowed">Sold Out</button>`}
+          <button class="btn-full btn-share" onclick="shareProduct('${p.name}', '${p.price}')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            Share
+          </button>
+        </div>
+      </div>`;
+
+    document.getElementById('productModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(e) {
+    if (e.target === document.getElementById('productModal')) closeModalBtn();
+  }
+
+  function closeModalBtn() {
+    document.getElementById('productModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function shareProduct(name, price) {
+    if (navigator.share) {
+      navigator.share({ title: name, text: `Check out ${name} for ₦${Number(price).toLocaleString()} on FabricsPro!`, url: window.location.href });
+    } else {
+      navigator.clipboard.writeText(window.location.href);
+      showToast('Link copied!');
+    }
+  }
+
+  function scrollToProducts() {
+    document.getElementById('productsSection').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function showToast(msg) {
+    const w = document.getElementById('toastWrap');
+    document.getElementById('toastMsg').textContent = msg;
+    w.style.display = 'block';
+    setTimeout(() => { w.style.display = 'none'; }, 2500);
+  }
+
+  loadProducts();
+</script>
+</body>
+</html>
